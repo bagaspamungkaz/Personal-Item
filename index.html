@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee9df">
+<title>A Thoughtful Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f2eee6;
+  --card: #fbf9f4;
+  --ink: #30372f;
+  --muted: #77796f;
+  --sage: #858b75;
+  --line: #dcd6c9;
+  --gold: #b39a6a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 13px;
+  border: 1px solid rgba(117,119,99,.23);
+  pointer-events: none;
+  z-index: 5;
+}
+
+button { font: inherit; }
+
+.screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 70px 24px;
+}
+
+.intro {
+  max-width: 600px;
+  text-align: center;
+  animation: rise 1.1s both;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 27px;
+}
+
+h1 {
+  font: 400 clamp(43px,9vw,72px)/1.12 'Playfair Display',serif;
+  letter-spacing: -1.5px;
+}
+
+h1 em {
+  font-weight: 400;
+  color: var(--sage);
+}
+
+.subtitle {
+  max-width: 340px;
+  margin: 23px auto 34px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2.1;
+  font-weight: 300;
+}
+
+.discover {
+  border: 1px solid #9c9e8c;
+  background: transparent;
+  color: var(--ink);
+  padding: 14px 27px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: .35s;
+}
+
+.discover:hover {
+  background: var(--ink);
+  color: white;
+}
+
+.surprise {
+  display: none;
+  max-width: 900px;
+  width: 100%;
+  margin: auto;
+  text-align: center;
+}
+
+.surprise.show {
+  display: block;
+  animation: reveal 1.2s both;
+}
+
+.intro.hidden { display: none; }
+
+.heading { margin-bottom: 12px; }
+
+.lead {
+  max-width: 440px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  font-weight: 300;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 30px auto;
+  color: var(--gold);
+  font: italic 16px 'Playfair Display',serif;
+}
+
+.ornament:before,
+.ornament:after {
+  content: "";
+  height: 1px;
+  width: 42px;
+  background: var(--line);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 28px;
+  max-width: 690px;
+  margin: 0 auto 42px;
+  align-items: start;
+}
+
+.photo-card {
+  background: var(--card);
+  padding: 11px 11px 18px;
+  border: 1px solid #e1dbcf;
+  box-shadow: 0 16px 38px rgba(54,49,38,.09);
+  transition: transform .5s, box-shadow .5s;
+}
+
+.photo-card:first-child {
+  transform: rotate(-1.5deg);
+  margin-top: 13px;
+}
+
+.photo-card:last-child {
+  transform: rotate(1.4deg);
+  margin-top: 38px;
+}
+
+.photo-card:hover {
+  transform: translateY(-6px) rotate(0);
+  box-shadow: 0 20px 45px rgba(54,49,38,.13);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  background: #e5e0d5;
+}
+
+.photo-card:first-child img {
+  object-position: center 35%;
+}
+
+.photo-card:last-child img {
+  object-position: center 42%;
+}
+
+.caption {
+  padding-top: 14px;
+  font: italic 17px 'Playfair Display',serif;
+  color: #656c5c;
+}
+
+.caption small {
+  display: block;
+  margin-top: 5px;
+  font: 9px 'DM Sans',sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #99978b;
+}
+
+.note {
+  max-width: 590px;
+  margin: 0 auto;
+  background: rgba(251,249,244,.68);
+  border: 1px solid var(--line);
+  padding: 35px 34px 31px;
+  position: relative;
+}
+
+.note:before {
+  content: "✳";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  padding: 0 12px;
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.message {
+  font: 400 clamp(24px,4vw,32px)/1.45 'Playfair Display',serif;
+}
+
+.message em {
+  color: var(--sage);
+}
+
+.description {
+  max-width: 410px;
+  margin: 17px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2.15;
+  font-weight: 300;
+}
+
+.signature {
+  margin-top: 25px;
+  color: #92917f;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.music {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px auto 0;
+}
+
+.music button {
+  width: 37px;
+  height: 37px;
+  border: 1px solid #a9aa99;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.music-label {
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bars {
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.bars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sage);
+}
+
+.bars.playing i {
+  animation: wave .7s ease-in-out infinite alternate;
+}
+
+.bars i:nth-child(2) { animation-delay: .2s; }
+.bars i:nth-child(3) { animation-delay: .4s; }
+.bars i:nth-child(4) { animation-delay: .1s; }
+
+.corner {
+  position: fixed;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: 2.8px;
+  color: #99988c;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes wave {
+  to { height: 15px; }
+}
+
+@media(max-width:600px) {
+  .screen { padding: 65px 24px 75px; }
+  .gallery { gap: 13px; margin-bottom: 32px; }
+  .photo-card { padding: 7px 7px 13px; }
+  .photo-card:first-child { margin-top: 12px; }
+  .photo-card:last-child { margin-top: 30px; }
+  .photo-card img { height: clamp(190px,62vw,270px); }
+  .caption { font-size: 14px; }
+  .caption small { font-size: 7px; }
+  .note { padding: 30px 20px 25px; }
+}
+
+@media(max-width:360px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    max-width: 260px;
+  }
+  .photo-card:last-child { margin-top: 5px; }
+  .photo-card img { height: 300px; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="screen">
+
+  <main class="intro" id="intro">
+    <div class="eyebrow">A small gesture · just because</div>
+
+    <h1>
+      Something<br>
+      <em>Unexpected.</em>
+    </h1>
+
+    <p class="subtitle">
+      Not everything needs a special occasion.<br>
+      Sometimes, a little thought is enough.
+    </p>
+
+    <button class="discover" id="discoverButton">
+      Discover →
+    </button>
+  </main>
+
+  <main class="surprise" id="surprise">
+
+    <div class="eyebrow">A moment worth keeping</div>
+
+    <h1 class="heading">
+      A little collection<br>
+      of <em>you.</em>
+    </h1>
+
+    <p class="lead">
+      Two different moments, each with its own kind of beauty.
+    </p>
+
+    <div class="ornament">
+      little things, remembered
+    </div>
+
+    <section class="gallery">
+
+      <figure class="photo-card">
+        <img src="whoisshe.jpg"
+             alt="Colorful portrait">
+
+        <figcaption class="caption">
+          A little unexpected
+          <small>Color, character &amp; expression</small>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <img src="yellow-jacket.jpg"
+             alt="Yellow jacket portrait">
+
+        <figcaption class="caption">
+          A softer moment
+          <small>Sunlight, flowers &amp; quiet beauty</small>
+        </figcaption>
+      </figure>
+
+    </section>
+
+    <section class="note">
+
+      <p class="message">
+        The world is full of<br>
+        <em>beautiful little things.</em>
+      </p>
+
+      <p class="description">
+        Here's one of them.<br><br>
+
+        I hope life continues to bring you
+        interesting experiences, genuine happiness,
+        and countless reasons to smile.
+
+        Keep being yourself, and enjoy the journey.
+      </p>
+
+      <div class="signature">
+        With good wishes · Always
+      </div>
+
+    </section>
+
+    <div class="music">
+
+      <button id="musicButton">▶</button>
+
+      <span class="bars" id="equalizer">
+        <i></i><i></i><i></i><i></i>
+      </span>
+
+      <span class="music-label" id="musicLabel">
+        Music paused
+      </span>
+
+    </div>
+
+  </main>
+</section>
+
+<div class="corner">
+  A THOUGHTFUL MOMENT · 2026
+</div>
+
+<audio id="backgroundMusic" loop>
+  <source src="justher.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const intro = document.getElementById('intro');
+const surprise = document.getElementById('surprise');
+const music = document.getElementById('backgroundMusic');
+
+const musicButton = document.getElementById('musicButton');
+const musicLabel = document.getElementById('musicLabel');
+const equalizer = document.getElementById('equalizer');
+
+let isPlaying = false;
+let fadeTimer = null;
+
+function updateMusic() {
+  musicButton.textContent = isPlaying ? 'Ⅱ' : '▶';
+
+  musicLabel.textContent = isPlaying
+    ? 'Now playing'
+    : 'Music paused';
+
+  equalizer.classList.toggle('playing', isPlaying);
+}
+
+function fadeIn() {
+  music.volume = 0;
+  let volume = 0;
+
+  clearInterval(fadeTimer);
+
+  fadeTimer = setInterval(() => {
+    if (!isPlaying) {
+      clearInterval(fadeTimer);
+      return;
+    }
+
+    volume = Math.min(.48, volume + .025);
+    music.volume = volume;
+
+    if (volume >= .48) {
+      clearInterval(fadeTimer);
+    }
+  }, 180);
+}
+
+document.getElementById('discoverButton')
+.addEventListener('click', () => {
+
+  intro.classList.add('hidden');
+  surprise.classList.add('show');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  music.play().then(() => {
+    isPlaying = true;
+    updateMusic();
+    fadeIn();
+  }).catch(() => {
+    isPlaying = false;
+    musicLabel.textContent = 'Tap play for music';
+    updateMusic();
+  });
+
+});
+
+musicButton.addEventListener('click', () => {
+
+  if (isPlaying) {
+
+    music.pause();
+    isPlaying = false;
+
+    clearInterval(fadeTimer);
+    updateMusic();
+
+  } else {
+
+    music.play().then(() => {
+      isPlaying = true;
+      updateMusic();
+    }).catch(() => {
+      musicLabel.textContent = 'Unable to play audio';
+    });
+
+  }
+
+});
+</script>
+
+</body>
+</html>
